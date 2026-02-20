@@ -1,0 +1,159 @@
+<header class="header">
+  <h1 class="title">Destinos Turísticos</h1>
+
+  <div class="top-bar">
+    <!-- buscador texto -->
+    <input
+      type="text"
+      [(ngModel)]="busqueda"
+      placeholder="Ingrese su destino"
+      class="search-input"
+    />
+    <button class="clear-btn" (click)="borrarFiltros()">Borrar filtros</button>
+  </div>
+
+  <nav class="filters-nav">
+    <div class="filtros">
+      <!-- Filtro Continente -->
+      <div class="filter-group">
+        <input type="checkbox" id="continentes-toggle" class="toggle" />
+        <label for="continentes-toggle" class="group-title">
+          Continente <span class="arrow">▼</span>
+        </label>
+        <div class="options">
+          <label class="option">
+            <input
+              type="checkbox"
+              [checked]="continentesSeleccionados.includes('Europa')"
+              (change)="toggleContinente('Europa')"
+            />
+            <span>Europa</span>
+          </label>
+          <label class="option">
+            <input
+              type="checkbox"
+              [checked]="continentesSeleccionados.includes('Asia')"
+              (change)="toggleContinente('Asia')"
+            />
+            <span>Asia</span>
+          </label>
+          <label class="option">
+            <input
+              type="checkbox"
+              [checked]="continentesSeleccionados.includes('América')"
+              (change)="toggleContinente('América')"
+            />
+            <span>América</span>
+          </label>
+          <label class="option">
+            <input
+              type="checkbox"
+              [checked]="continentesSeleccionados.includes('África')"
+              (change)="toggleContinente('África')"
+            />
+            <span>África</span>
+          </label>
+          <label class="option">
+            <input
+              type="checkbox"
+              [checked]="continentesSeleccionados.includes('Oceanía')"
+              (change)="toggleContinente('Oceanía')"
+            />
+            <span>Oceanía</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Filtro Tipo -->
+      <div class="filter-group">
+        <input type="checkbox" id="destino-toggle" class="toggle" />
+        <label for="destino-toggle" class="group-title"> Tipo <span class="arrow">▼</span> </label>
+        <div class="options">
+          <label class="option">
+            <input
+              type="checkbox"
+              [checked]="tiposSeleccionados.includes('Playa')"
+              (change)="toggleTipo('Playa')"
+            />
+            <span>Playa</span>
+          </label>
+          <label class="option">
+            <input
+              type="checkbox"
+              [checked]="tiposSeleccionados.includes('Ciudad')"
+              (change)="toggleTipo('Ciudad')"
+            />
+            <span>Ciudad</span>
+          </label>
+          <label class="option">
+            <input
+              type="checkbox"
+              [checked]="tiposSeleccionados.includes('Montaña')"
+              (change)="toggleTipo('Montaña')"
+            />
+            <span>Montaña</span>
+          </label>
+          <label class="option">
+            <input
+              type="checkbox"
+              [checked]="tiposSeleccionados.includes('Aventura')"
+              (change)="toggleTipo('Aventura')"
+            />
+            <span>Aventura</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Filtro Precio -->
+      <div class="filter-group">
+        <input type="checkbox" id="precios-toggle" class="toggle" />
+        <label for="precios-toggle" class="group-title">
+          Precios <span class="arrow">▼</span>
+        </label>
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="precio" value="economico" [(ngModel)]="precioSeleccionado" />
+            <span>Económico (&lt; 500€)</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="precio" value="moderado" [(ngModel)]="precioSeleccionado" />
+            <span>Moderado (500-1000€)</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="precio" value="premium" [(ngModel)]="precioSeleccionado" />
+            <span>Premium (&gt; 1000€)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="destinos-container">
+    <div *ngIf="destinosFiltrados.length === 0" class="no-resultados">
+      <h3>No se encontraron destinos</h3>
+      <p>Prueba con otros filtros o palabras clave.</p>
+    </div>
+
+    <!-- grid de destinos -->
+    <div *ngIf="destinosFiltrados.length > 0" class="destinos-grid">
+      <div *ngFor="let destino of destinosFiltrados" class="destino-card">
+        <div class="card-image-container">
+          <img [src]="destino.imagen" [alt]="destino.nombre" class="card-image" />
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">{{ destino.nombre }}</h3>
+          <p class="card-pais">{{ destino.pais }}</p>
+          <div class="card-badges">
+            <span class="badge">{{ destino.continente }}</span>
+            <span class="badge tipo">{{ destino.tipo }}</span>
+          </div>
+          <div class="card-precio">
+            {{ destino.precio | currency: 'EUR' : 'symbol' : '1.0-0' }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
